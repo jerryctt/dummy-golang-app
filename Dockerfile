@@ -1,6 +1,7 @@
 FROM golang:1.21-alpine AS builder
 WORKDIR /app
 COPY . .
+RUN go mod init my-app
 RUN go build -o main .
 
 FROM alpine:latest
